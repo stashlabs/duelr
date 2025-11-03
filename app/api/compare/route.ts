@@ -10,6 +10,7 @@ import {
 import { calculateScores } from "@/lib/scoring";
 import { callOpenAI } from "@/lib/providers/openai";
 import { callAnthropic } from "@/lib/providers/anthropic";
+import { callGroq } from "@/lib/providers/groq";
 
 export async function POST(request: NextRequest) {
   try {
@@ -54,6 +55,9 @@ export async function POST(request: NextRequest) {
               break;
             case MODEL_PROVIDER.Anthropic:
               result = await callAnthropic(model.model, prompt);
+              break;
+            case MODEL_PROVIDER.Groq:
+              result = await callGroq(model.model, prompt);
               break;
             default:
               throw new Error(`Provider ${model.provider} not supported`);

@@ -36,6 +36,7 @@ jobs:
         env:
           OPENAI_API_KEY: "dummy-key-for-build"
           ANTHROPIC_API_KEY: "dummy-key-for-build"
+          GROQ_API_KEY: "dummy-key-for-build"
 
       - name: Check for security vulnerabilities
         run: npm audit --audit-level=high
