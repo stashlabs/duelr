@@ -40,6 +40,7 @@ jobs:
         env:
           OPENAI_API_KEY: "dummy-key-for-build"
           ANTHROPIC_API_KEY: "dummy-key-for-build"
+          GROQ_API_KEY: "dummy-key-for-build"
 
       - name: Release
         uses: google-github-actions/release-please-action@v4
